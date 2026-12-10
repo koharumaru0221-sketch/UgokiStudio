@@ -1,4 +1,4 @@
-const CACHE='ugoki-shell-v14';
+const CACHE='ugoki-shell-v15';
 const ENTRY=new URL('./index.html',self.location.href).href;
 const HOME=new URL('./',self.location.href).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);const response=await fetch(ENTRY,{cache:'reload'});if(!response.ok)throw Error('cache failed');await cache.put(ENTRY,response.clone());await cache.put(HOME,response);await self.skipWaiting()})()));
